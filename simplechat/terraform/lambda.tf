@@ -35,7 +35,14 @@ data "aws_iam_policy_document" "chat_lambda_bedrock" {
       "bedrock:InvokeModel",
       "bedrock:InvokeModelWithResponseStream",
     ]
-    resources = ["*"]
+    # Cross-Region inference requires the profile ARN and each destination model ARN.
+    resources = concat(
+      ["arn:aws:bedrock:${var.aws_region}:${data.aws_caller_identity.current.account_id}:inference-profile/${var.model_id}"],
+      [
+        for region in ["us-east-1", "us-east-2", "us-west-2"] :
+        "arn:aws:bedrock:${region}::foundation-model/${replace(var.model_id, "us.", "")}"
+      ]
+    )
   }
 
   # 共有の Bedrock のロールを引き受ける権限（第 7 回の授業のための一時的な仕組み）
