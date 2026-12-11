@@ -13,6 +13,6 @@
 <!-- Complete one level. -->
 
 - Level (Basic / Implementation / Advanced): Advanced
-- What you did: Added `.github/workflows/gate.yml`, configured the Gemini Actions secret, and will test it by opening a trial pull request with the citation instruction removed and then reverting that change.
-- Results: The local gate failed with all 3 regression cases without the citation instruction and passed all 3 after restoration. The baseline run had a 1.00 pass and citation rate.
-- Notes or questions: GitHub Actions should provide the stronger check because its stage 0 unit-test step can run without a key while stage 1 runs only when `GEMINI_API_KEY` is configured.
+- What you did: Added `.github/workflows/gate.yml`, opened trial PR #8 with the citation instruction removed, and reverted the removal.
+- Results: The local gate failed with all 3 regression cases without the citation instruction and passed all 3 after restoration. The baseline run had a 1.00 pass and citation rate. Both Actions runs passed stage 0; stage 1 was skipped because `GEMINI_API_KEY` is not configured in the fork.
+- Notes or questions: GitHub Actions provides the stronger check when the repository secret is added. The CLI token could not set the secret (HTTP 403), so a repository administrator must add `GEMINI_API_KEY` under Settings → Secrets and variables → Actions.
