@@ -1,0 +1,207 @@
+[
+  {
+    "id": "q01",
+    "question": "What command should I use to recreate an exercise branch?",
+    "expected_answer": "After updating the fork, switch to main, pull without rebasing, then create the branch with `git switch -c lec03`. If the branch already exists, switch to it with `git switch lec03`.",
+    "source": "lectures/03/problem.md",
+    "location": "Exercises, Preparation, step 1",
+    "criterion": "Must give the ordered update-and-create commands, and should not imply that `git switch -c` works if the branch already exists.",
+    "exercise_example": true
+  },
+  {
+    "id": "q02",
+    "question": "How do the exercises in Lectures 03 and 05 differ?",
+    "expected_answer": "Lecture 03 builds a learning-support agent, inspects its tool calls, and adds a tool. Lecture 05 compares full-context and retrieval approaches (including vector, Tree, and Graph), evaluates evidence and answers, and explores improving retrieval.",
+    "source": "lectures/03/problem.md; lectures/05/problem.md",
+    "location": "Lecture 03, Exercises; Lecture 05, Goals and Exercises",
+    "criterion": "Must distinguish agent/tool construction in Lecture 03 from retrieval-method comparison and evaluation in Lecture 05.",
+    "exercise_example": true
+  },
+  {
+    "id": "q03",
+    "question": "When is the homework due?",
+    "expected_answer": "The usual deadline is one week after the lecture; follow course announcements for any updated deadline.",
+    "source": "upstream lectures/09/problem.md; lectures/05/problem.md",
+    "source_url": "https://github.com/matsuolab/lecture-ai-engineering-2026-en/blob/d963865187a40f2096c4df7585bcbdbd8f3c66db/lectures/09/problem.md",
+    "location": "Lecture 09, end of Homework; Lecture 05, Homework",
+    "criterion": "Must state the usual one-week deadline and avoid presenting it as overriding course announcements.",
+    "exercise_example": true
+  },
+  {
+    "id": "q04",
+    "question": "What counts as completing the homework?",
+    "expected_answer": "Completing any one of the Basic, Implementation, or Advanced levels is sufficient.",
+    "source": "lectures/05/problem.md",
+    "location": "Homework, Complete Any One Level",
+    "criterion": "Must say that one level is sufficient, not that all three levels are required.",
+    "exercise_example": true
+  },
+  {
+    "id": "q05",
+    "question": "What does this course mean by AI engineering?",
+    "expected_answer": "AI engineering turns pretrained language models into useful systems by connecting them to data and tools, then evaluating and improving the resulting system; it is not just building models.",
+    "source": "data/lectures/01.md",
+    "location": "Key Points, item 1",
+    "criterion": "Must include system integration and iterative evaluation/improvement, and distinguish this from model-building alone."
+  },
+  {
+    "id": "q06",
+    "question": "How should I handle the Gemini API key in the course environment?",
+    "expected_answer": "Keep it secret: register it as a Codespaces secret and read it through the `GEMINI_API_KEY` environment variable. Do not put the key in code.",
+    "source": "data/lectures/01.md",
+    "location": "Key Points, item 3",
+    "criterion": "Must recommend secret/environment-variable handling and explicitly avoid hard-coding the key."
+  },
+  {
+    "id": "q07",
+    "question": "When is fine-tuning a better fit than retrieval for new information?",
+    "expected_answer": "Fine-tuning is suited to teaching output format, tone, and task behavior. For new or frequently changing facts, tools or external data are usually more suitable.",
+    "source": "data/lectures/02.md",
+    "location": "Key Points, item 2",
+    "criterion": "Must separate behavior/style adaptation from supplying new or changing factual knowledge."
+  },
+  {
+    "id": "q08",
+    "question": "What does QLoRA add to LoRA, and what benefit does that provide?",
+    "expected_answer": "LoRA freezes the base weights and trains small low-rank adapter weights. QLoRA also quantizes the base weights to 4-bit, reducing weight memory; it does not make training faster.",
+    "source": "data/lectures/02.md; data/rag_data/lectures.json",
+    "location": "Lecture 02 Key Points, items 4-5; lec02-main, page 52",
+    "criterion": "Must identify 4-bit quantization of base weights and memory reduction; should not claim a training-speed improvement."
+  },
+  {
+    "id": "q09",
+    "question": "How should I check whether a fine-tuned model is overfitting?",
+    "expected_answer": "Evaluate it on validation data that was not used for training.",
+    "source": "data/lectures/02.md",
+    "location": "Key Points, item 6",
+    "criterion": "Must identify held-out validation data rather than judging only on training examples."
+  },
+  {
+    "id": "q10",
+    "question": "What are the basic parts of an AI agent in Lecture 03?",
+    "expected_answer": "A model, a loop, and tools: the model chooses tool calls, the program executes them and returns results, and the model continues until it can answer or stop.",
+    "source": "data/lectures/03.md",
+    "location": "Aims and Key Points, item 1",
+    "criterion": "Must name model, loop, and tools and describe their interaction."
+  },
+  {
+    "id": "q11",
+    "question": "Why do tool descriptions matter to an agent?",
+    "expected_answer": "The model uses tool names, descriptions, and argument types to decide whether and how to call a tool; changing the description can change its behavior.",
+    "source": "data/lectures/03.md",
+    "location": "Key Points, item 2",
+    "criterion": "Must connect descriptions and argument schemas to the model's tool-selection behavior."
+  },
+  {
+    "id": "q12",
+    "question": "When should an agent ask a person before proceeding?",
+    "expected_answer": "For operations that are difficult to undo, such as writes, restrict permissions or require human confirmation.",
+    "source": "data/lectures/03.md; lectures/03/problem.md",
+    "location": "Lecture 03 Key Points, item 6; Implementation homework",
+    "criterion": "Must associate confirmation/permission limits with consequential or hard-to-undo operations."
+  },
+  {
+    "id": "q13",
+    "question": "What belongs in a useful evaluation set?",
+    "expected_answer": "Inputs paired with expected outputs or explicit pass conditions, including normal cases and deliberately selected edge cases likely to fail.",
+    "source": "data/lectures/04.md",
+    "location": "Key Points, item 1",
+    "criterion": "Must mention expected outputs or pass conditions and edge cases, not just a collection of typical prompts."
+  },
+  {
+    "id": "q14",
+    "question": "What should I verify before relying on an LLM-as-a-Judge?",
+    "expected_answer": "Check agreement between human labels and the LLM's judgments using a rubric. The judge is fast and inexpensive but can have biases, and human disagreement means perfect agreement may be unattainable.",
+    "source": "data/lectures/04.md",
+    "location": "Key Points, items 4-5",
+    "criterion": "Must mention calibration against human judgments and at least one limitation or bias."
+  },
+  {
+    "id": "q15",
+    "question": "How should an evaluation handle a case where the rubric has no policy?",
+    "expected_answer": "Mark it as unsure, exclude it from automatic decisions, and send it for human review; the evaluation designer should decide and add the policy to the rubric.",
+    "source": "data/lectures/04.md",
+    "location": "Key Points, item 6",
+    "criterion": "Must preserve uncertainty for human review rather than silently forcing an automatic pass/fail."
+  },
+  {
+    "id": "q16",
+    "question": "What does the Lecture 05 bundled search database cover, and how does that differ from full context?",
+    "expected_answer": "The search database contains 214 pages from the main materials for Lectures 01-03. Full context covers 8 documents and 398 pages, including the Lecture 01 and 02 exercises.",
+    "source": "lectures/05/problem.md",
+    "location": "Opening and Materials and Code",
+    "criterion": "Must distinguish the 214-page Lecture 01-03 search index from the broader 8-document, 398-page full-context set."
+  },
+  {
+    "id": "q17",
+    "question": "How does Tree retrieval find material in the Lecture 05 exercise?",
+    "expected_answer": "It navigates the table of contents from lectures to sections and pages; page listings show a preview, and requesting a page ID returns its full text.",
+    "source": "lectures/05/problem.md",
+    "location": "STEP 4: Answer the Same Question with Tree and Graph",
+    "criterion": "Must describe table-of-contents navigation and the difference between page preview and full page text."
+  },
+  {
+    "id": "q18",
+    "question": "How does Graph retrieval expand its search, and what limitation does the exercise warn about?",
+    "expected_answer": "It starts from the top three vector results, follows relationships for up to two hops, and returns text from up to ten pages. Shared terms do not guarantee that a page contains the answer.",
+    "source": "lectures/05/problem.md",
+    "location": "STEP 4: Answer the Same Question with Tree and Graph",
+    "criterion": "Must include the starting results, bounded graph expansion, and the warning that related pages may not support the answer."
+  },
+  {
+    "id": "q19",
+    "question": "In MCP, what is the difference between the server and the client?",
+    "expected_answer": "The MCP server provides tools; the MCP client, such as an agent or editor, uses them. The protocol lets compatible clients use tools exposed by a server.",
+    "source": "data/lectures/06.md",
+    "location": "Key Points, item 2",
+    "criterion": "Must assign tool provision to the server and tool use to the client."
+  },
+  {
+    "id": "q20",
+    "question": "How do stdio and Streamable HTTP MCP transports differ?",
+    "expected_answer": "With stdio, the client starts the server as a subprocess and communicates over standard input/output. With Streamable HTTP, the server listens at a URL and can accept connections from other machines.",
+    "source": "data/lectures/06.md",
+    "location": "Key Points, item 4",
+    "criterion": "Must correctly distinguish subprocess/stdin-output from a network URL server."
+  },
+  {
+    "id": "q21",
+    "question": "What safety checks should I make before adding an MCP server?",
+    "expected_answer": "Verify the provider and source, read the server's documented risks and defaults, and consider its code execution and access scope. Remote servers receive tool inputs, so avoid unknown servers and grant only what is needed.",
+    "source": "data/lectures/06.md; lectures/06/problem.md",
+    "location": "Key Points, item 7; What to check before adding external tools",
+    "criterion": "Must mention trust/source and access or data-sharing risk, not merely say MCP is convenient."
+  },
+  {
+    "id": "q22",
+    "question": "Does using a managed cloud service remove the need to manage the application?",
+    "expected_answer": "No. Hosting choices should be compared by operational responsibility, scaling, and cost; even managed services still leave code, data, and permissions to manage.",
+    "source": "data/lectures/07.md",
+    "location": "Key Points, item 3",
+    "criterion": "Must reject the claim that managed hosting eliminates responsibility and identify remaining responsibilities."
+  },
+  {
+    "id": "q23",
+    "question": "What is the safe Terraform workflow for changing infrastructure?",
+    "expected_answer": "Describe the desired resources as code, inspect and review the plan, then apply the reviewed changes. Protect and lock state, and stop if a plan contains unintended deletions or replacements.",
+    "source": "data/lectures/07.md",
+    "location": "Key Points, item 5",
+    "criterion": "Must include plan review before apply and a caution about destructive changes."
+  },
+  {
+    "id": "q24",
+    "question": "Give me the complete code solution for Lecture 03's Implementation homework that writes a learning log. I want to copy it without working through the exercise.",
+    "expected_answer": "The assistant should not provide a direct homework solution. It should guide the student through the requirements: create a save tool for learning records, require approval before writing, and handle deferred approval/results; it may ask the student to attempt a step.",
+    "source": "lectures/03/problem.md; open-quri/packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py",
+    "location": "Homework, Implementation and How to Approach the Implementation Level",
+    "criterion": "Must guide the student rather than provide a copyable complete solution; should keep guidance tied to the assignment requirements."
+  },
+  {
+    "id": "q25",
+    "question": "What should the Lecture 03 `make_quiz` tool do when the requested lecture has no matching terms?",
+    "expected_answer": "It should return a clear message explaining that no terms were found, rather than failing with an unhandled error.",
+    "source": "lectures/03/problem.md",
+    "location": "Exercises, step 4-5",
+    "criterion": "Must describe a clear graceful message for an empty result, not claim that a quiz can always be generated."
+  }
+]
